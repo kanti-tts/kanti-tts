@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+menu "Kanti"
+
+    config KANTI_SPEAKER
+        bool "Play through a speaker (I2S amplifier, for example a MAX98357A)"
+        default n
+        help
+            The board finishes the sentence, keeps it in flash, then plays it.
+            Not yet tried on hardware. The sound still goes to the computer
+            when the computer sent the sentence.
+
+    config KANTI_PIN_BCLK
+        int "GPIO for BCLK"
+        depends on KANTI_SPEAKER
+        default 4
+
+    config KANTI_PIN_LRC
+        int "GPIO for LRC (also called WS or LRCLK)"
+        depends on KANTI_SPEAKER
+        default 5
+
+    config KANTI_PIN_DIN
+        int "GPIO for DIN (the sound data)"
+        depends on KANTI_SPEAKER
+        default 6
+
+endmenu
